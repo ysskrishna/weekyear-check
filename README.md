@@ -2,6 +2,7 @@
 
 [![Tests](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/ysskrishna/weekyear-check)](https://github.com/ysskrishna/weekyear-check/releases)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Weekyear%20Check-blue?logo=github)](https://github.com/marketplace/actions/weekyear-check)
 [![PyPI](https://img.shields.io/pypi/v/weekyear-check)](https://pypi.org/project/weekyear-check/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/weekyear-check?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/weekyear-check)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/weekyear-check/blob/main/LICENSE)
@@ -86,6 +87,8 @@ Exit code is 1 when there is an **error** (a pattern passed to a known formatter
 `--fix` rewrites **only errors**: high-confidence patterns passed to a real date formatter. It never touches warnings, because a warning is often help text, documentation, a placeholder such as `date="YYYY-MM-DD"`, or a string that is not a format at all, and rewriting those would corrupt them. It prints how many warnings it left alone. To rewrite warnings as well, opt in explicitly with `--fix-warnings` (which implies `--fix`) and review the diff. Fixes are exact character substitutions at the reported position, work across multi-line and concatenated strings, and keep CRLF line endings. Notebooks (`.ipynb`) are scanned but never rewritten.
 
 ### GitHub Action
+
+Also listed on the [GitHub Marketplace](https://github.com/marketplace/actions/weekyear-check).
 
 ```yaml
 jobs:
