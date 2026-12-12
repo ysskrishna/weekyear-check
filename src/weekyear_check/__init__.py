@@ -9,7 +9,7 @@ from dataclasses import dataclass, asdict, field
 from functools import lru_cache
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 LDML_EXT = {".java", ".kt", ".kts", ".scala", ".sc", ".groovy", ".gradle", ".swift", ".m", ".mm", ".h", ".clj", ".cljs", ".fs"}
 JS_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte", ".astro"}
