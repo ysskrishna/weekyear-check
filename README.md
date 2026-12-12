@@ -134,7 +134,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to change a rule.
 
 ## Built and maintained by
 
-weekyear-check is built and maintained by:
+Weekyear Check is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|
