@@ -120,7 +120,7 @@ def test_sarif_path_on_another_drive(tmp_path, monkeypatch):
 
     monkeypatch.setattr(os.path, "relpath", other_drive)
     uri = to_sarif(findings)["runs"][0]["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
-    assert uri.startswith("file://") and uri.endswith("A.java")
+    assert uri == (tmp_path / "A.java").resolve().as_posix()
 
 
 def test_window_2027(capsys):
