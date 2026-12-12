@@ -1,4 +1,4 @@
-# Contributing to weekyear-check
+# Contributing to Weekyear Check
 
 Thank you for your interest in contributing to `weekyear-check`! This document provides guidelines and instructions for contributing.
 

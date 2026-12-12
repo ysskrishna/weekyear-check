@@ -1,4 +1,4 @@
-# weekyear-check
+# Weekyear Check
 
 [![Tests](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/ysskrishna/weekyear-check)](https://github.com/ysskrishna/weekyear-check/releases)
@@ -134,7 +134,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to change a rule.
 
 ## Built and maintained by
 
-weekyear-check is built and maintained by:
+Weekyear Check is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|

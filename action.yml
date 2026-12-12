@@ -1,4 +1,4 @@
-name: "weekyear-check"
+name: "Weekyear Check"
 description: "Fail the build on YYYY, %G, GGGG or IYYY week-year date patterns that print the wrong year around New Year."
 branding: { icon: "calendar", color: "red" }
 inputs:
