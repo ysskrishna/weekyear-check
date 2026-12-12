@@ -110,6 +110,19 @@ def test_cli_exit_codes_and_formats(tmp_path, capsys):
     assert main([str(tmp_path), "--strict"]) == 1
 
 
+def test_sarif_path_on_another_drive(tmp_path, monkeypatch):
+    # Windows: os.path.relpath raises ValueError when the file and the cwd are on different drives
+    (tmp_path / "A.java").write_text('ofPattern("YYYY-MM-dd")\n')
+    findings = scan_paths([str(tmp_path)])
+
+    def other_drive(path, start=None):
+        raise ValueError("path is on mount 'C:', start on mount 'D:'")
+
+    monkeypatch.setattr(os.path, "relpath", other_drive)
+    uri = to_sarif(findings)["runs"][0]["results"][0]["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
+    assert uri.startswith("file://") and uri.endswith("A.java")
+
+
 def test_window_2027(capsys):
     assert main(["--window", "2027"]) == 0
     out = capsys.readouterr().out

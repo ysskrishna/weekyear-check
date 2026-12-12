@@ -7,6 +7,7 @@ import os
 import re
 from dataclasses import dataclass, asdict, field
 from functools import lru_cache
+from pathlib import Path
 
 __version__ = "1.0.0"
 
@@ -453,6 +454,14 @@ def apply_fixes(findings, include_warnings: bool = False) -> int:
     return changed
 
 
+def _sarif_uri(path: str) -> str:
+    """Relative URI when possible; an absolute file URI when the path is on another drive (Windows)."""
+    try:
+        return os.path.relpath(path).replace(os.sep, "/")
+    except ValueError:
+        return Path(path).resolve().as_uri()
+
+
 def to_sarif(findings) -> dict:
     rules = sorted({f.rule for f in findings})
     return {
@@ -466,7 +475,7 @@ def to_sarif(findings) -> dict:
                 "ruleId": f.rule, "level": f.severity,
                 "message": {"text": f"{f.message} Pattern: {f.literal}"},
                 "locations": [{"physicalLocation": {
-                    "artifactLocation": {"uri": os.path.relpath(f.path).replace(os.sep, "/")},
+                    "artifactLocation": {"uri": _sarif_uri(f.path)},
                     "region": {"startLine": f.line, "startColumn": f.col}}}],
             } for f in findings],
         }],
