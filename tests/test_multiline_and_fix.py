@@ -1,4 +1,4 @@
-"""Regression tests for the audit gaps: multi-line strings, library false positives,
+"""Regression tests for multi-line strings, library false positives,
 --fix safety and Dart support."""
 import json
 import subprocess

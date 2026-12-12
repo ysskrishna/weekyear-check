@@ -1,33 +1,62 @@
-[build-system]
-requires = ["hatchling>=1.24"]
-build-backend = "hatchling.build"
-
 [project]
 name = "weekyear-check"
-version = "0.1.0"
+version = "1.0.0"
 description = "Find YYYY / %G / GGGG / IYYY week-year date patterns that print the wrong year around New Year (Java, Kotlin, Swift, ObjC, date-fns, moment, Python, Ruby, PHP, SQL, Dart, logback)"
 readme = "README.md"
-license = "MIT"
-license-files = ["LICENSE"]
 requires-python = ">=3.9"
-authors = [{ name = "ysskrishna" }]
-dependencies = []
-keywords = ["date", "week-year", "YYYY", "yyyy", "lint", "datetimeformatter", "dateformatter", "strftime", "new-year", "bug", "dart"]
+authors = [
+  {name = "Y. Siva Sai Krishna", email = "sivasaikrishnassk@gmail.com"}
+]
+license = {text = "MIT"}
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Development Status :: 5 - Production/Stable",
   "Environment :: Console",
   "Intended Audience :: Developers",
-  "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3",
   "Topic :: Software Development :: Quality Assurance",
+]
+keywords = [
+  "date",
+  "week-year",
+  "YYYY",
+  "yyyy",
+  "lint",
+  "datetimeformatter",
+  "dateformatter",
+  "strftime",
+  "new-year",
+  "github-action",
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pytest",
 ]
 
 [project.urls]
 Homepage = "https://github.com/ysskrishna/weekyear-check"
+Repository = "https://github.com/ysskrishna/weekyear-check.git"
 Issues = "https://github.com/ysskrishna/weekyear-check/issues"
+Changelog = "https://github.com/ysskrishna/weekyear-check/blob/main/CHANGELOG.md"
 
 [project.scripts]
 weekyear-check = "weekyear_check.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weekyear_check"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

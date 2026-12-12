@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass, asdict, field
 from functools import lru_cache
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 LDML_EXT = {".java", ".kt", ".kts", ".scala", ".sc", ".groovy", ".gradle", ".swift", ".m", ".mm", ".h", ".clj", ".cljs", ".fs"}
 JS_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts", ".vue", ".svelte", ".astro"}
