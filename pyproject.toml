@@ -1,6 +1,6 @@
 [project]
 name = "weekyear-check"
-version = "1.0.0"
+version = "1.0.1"
 description = "Find YYYY / %G / GGGG / IYYY week-year date patterns that print the wrong year around New Year (Java, Kotlin, Swift, ObjC, date-fns, moment, Python, Ruby, PHP, SQL, Dart, logback)"
 readme = "README.md"
 requires-python = ">=3.9"
