@@ -1,29 +1,20 @@
-name: weekyear-check
-description: Fail the build on YYYY / %G / GGGG / IYYY week-year date patterns that print the wrong year around New Year
-branding:
-  icon: calendar
-  color: red
+name: "weekyear-check"
+description: "Fail the build on YYYY, %G, GGGG or IYYY week-year date patterns that print the wrong year around New Year."
+branding: { icon: "calendar", color: "red" }
 inputs:
-  paths:
-    description: Space-separated files or folders to scan
-    default: "."
-  strict:
-    description: Also fail on warnings (patterns outside a known formatter call)
-    default: "false"
+  paths: { description: "Space-separated files or folders to scan", default: "." }
+  strict: { description: "Also fail on warnings (patterns outside a known formatter call)", default: "false" }
 runs:
   using: composite
   steps:
-    - uses: actions/setup-python@v5
-      with:
-        python-version: "3.12"
-    - shell: bash
-      run: python -m pip install --quiet "$GITHUB_ACTION_PATH"
     - shell: bash
       env:
         WYC_PATHS: ${{ inputs.paths }}
         WYC_STRICT: ${{ inputs.strict }}
+        PYTHONPATH: ${{ github.action_path }}/src
       run: |
-        args=(--format github)
-        if [ "$WYC_STRICT" = "true" ]; then args+=(--strict); fi
+        set -euo pipefail
+        ARGS=(--format github)
+        if [ "${WYC_STRICT}" = "true" ]; then ARGS+=("--strict"); fi
         # shellcheck disable=SC2086
-        weekyear-check "${args[@]}" $WYC_PATHS
+        python3 -m weekyear_check "${ARGS[@]}" ${WYC_PATHS}
