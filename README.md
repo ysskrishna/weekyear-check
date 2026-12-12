@@ -1,4 +1,4 @@
-# weekyear-check
+# Weekyear Check
 
 [![Tests](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/weekyear-check/actions/workflows/test.yml)
 [![GitHub Release](https://img.shields.io/github/v/release/ysskrishna/weekyear-check)](https://github.com/ysskrishna/weekyear-check/releases)
