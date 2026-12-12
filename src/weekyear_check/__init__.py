@@ -455,11 +455,11 @@ def apply_fixes(findings, include_warnings: bool = False) -> int:
 
 
 def _sarif_uri(path: str) -> str:
-    """Relative URI when possible; the absolute path when it is on another drive (Windows)."""
+    """Relative URI when possible; the path as given (POSIX slashes) when it is on another drive (Windows)."""
     try:
         return os.path.relpath(path).replace(os.sep, "/")
     except ValueError:
-        return Path(path).resolve().as_posix()
+        return Path(path).as_posix()
 
 
 def to_sarif(findings) -> dict:
