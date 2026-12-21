@@ -5,6 +5,8 @@
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Weekyear%20Check-blue?logo=github)](https://github.com/marketplace/actions/weekyear-check)
 [![PyPI](https://img.shields.io/pypi/v/weekyear-check)](https://pypi.org/project/weekyear-check/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/weekyear-check?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLUE&left_text=downloads)](https://pepy.tech/projects/weekyear-check)
+[![Context7](https://img.shields.io/badge/Context7-docs-18181B)](https://context7.com/ysskrishna/weekyear-check)
+[![Ask DeepWiki](https://img.shields.io/badge/DeepWiki-ask-18181B)](https://deepwiki.com/ysskrishna/weekyear-check)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ysskrishna/weekyear-check/blob/main/LICENSE)
 [![Author site](https://img.shields.io/badge/author-ysskrishna.space-informational)](https://ysskrishna.space)
 
