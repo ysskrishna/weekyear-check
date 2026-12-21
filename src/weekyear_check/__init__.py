@@ -182,6 +182,27 @@ def _ignored(text: str, pos: int) -> bool:
     return False
 
 
+def _js_template_for_ldml(body: str) -> str:
+    """Replace ``${...}`` in a template literal with ``-`` so week-year LDML rules still match."""
+    out: list[str] = []
+    i = 0
+    while i < len(body):
+        if body[i : i + 2] == "${":
+            depth = 1
+            i += 2
+            while i < len(body) and depth:
+                if body[i] == "{":
+                    depth += 1
+                elif body[i] == "}":
+                    depth -= 1
+                i += 1
+            out.append("-")
+            continue
+        out.append(body[i])
+        i += 1
+    return "".join(out)
+
+
 def _prefix(text: str, pos: int) -> str:
     """Source before a string on its line; when the string starts its own line of a continued
     call (the previous line ends in ( , + = ...), that previous line is prepended."""
@@ -253,7 +274,8 @@ def _classify(ext, body, pre, date_fns, moment):
                         "Help or doc text shows YYYY (week-based year); users who copy it get the wrong year. Use yyyy.",
                         body[:em.start()] + ldml_fix(lit) + body[em.end():], False, em.start(), em.end()))
         return res
-    if ext in JS_EXT and date_fns and ldml_week_year(body):
+    js_pattern = _js_template_for_ldml(body) if ext in JS_EXT and "${" in body else body
+    if ext in JS_EXT and date_fns and ldml_week_year(js_pattern):
         if moment:
             # file uses date-fns AND moment/dayjs: YYYY is only wrong when it is a date-fns argument
             stmt = pre[-100:].rsplit(";", 1)[-1]

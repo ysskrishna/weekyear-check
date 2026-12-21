@@ -18,6 +18,7 @@ BAD = [
     ("A.m", 'formatter.dateFormat = @"MMM d, YYYY";', "WY001-ldml-YYYY", "MMM d, yyyy"),
     ("A.scala", "val f = DateTimeFormatter.ofPattern(\"YYYY/MM/dd\")", "WY001-ldml-YYYY", "yyyy/MM/dd"),
     ("a.ts", 'import { format } from "date-fns";\nformat(d, "YYYY-MM-dd")', "WY002-date-fns-YYYY", "yyyy-MM-dd"),
+    ("a.ts", 'import { format } from "date-fns";\nconst sep = "-";\nformat(d, `YYYY-${sep}MM`)', "WY002-date-fns-YYYY", "yyyy-${sep}MM"),
     ("a.js", "const moment = require('moment');\nmoment().format('GGGG-MM-DD')", "WY003-moment-GGGG", "YYYY-MM-DD"),
     ("a.py", 'stamp = now.strftime("%G-%m-%d")', "WY004-strftime-%G", "%Y-%m-%d"),
     ("a.rb", "Time.now.strftime('%G/%m/%d')", "WY004-strftime-%G", "%Y/%m/%d"),
